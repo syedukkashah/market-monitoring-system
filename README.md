@@ -1,8 +1,25 @@
-# Local Market Monitoring System
+# Agentic AI Coursework
 
-The [executed notebook](market_monitoring.ipynb) replays historical [Olist orders and reviews](https://www.kaggle.com/olistbr/brazilian-ecommerce) for three sellers in São Paulo. The replay covers 2,698 sales line items, 2,411 single-seller delivery records, and 2,458 review ratings. The review index contains 144 Portuguese excerpts. Inventory counts, suspicious refunds, and after-hours access are simulated.
+## Submission index
 
-## Question 2 notebooks
+| Question | Submission |
+| --- | --- |
+| [Question 1](#question-1) | Four class activity PDFs |
+| [Question 2](#question-2) | Six executed notebooks for Class Activities 1–4 |
+| [Question 3](#question-3) | Local market monitoring notebook, CPU setup, and results |
+
+## Question 1
+
+Browse the [Question 1 folder](question-1/) or open an individual PDF.
+
+| Class activity | PDF |
+| --- | --- |
+| 1 | [Activity 1](question-1/activity-1.pdf) |
+| 2 | [Activity 2](question-1/activity-2.pdf) |
+| 3 | [Activity 3](question-1/activity-3.pdf) |
+| 4 | [Activity 4](question-1/activity-4.pdf) |
+
+## Question 2
 
 The [Question 2 folder](question-2/) contains all six executed notebooks and their saved outputs.
 
@@ -17,11 +34,17 @@ The [Question 2 folder](question-2/) contains all six executed notebooks and the
 
 The TrafficMind.AI notebook can reuse the local model and CPU runtime from the setup below for its optional JSON demo.
 
-## Run the notebook on CPU
+## Question 3
+
+### Local Market Monitoring System
+
+The [executed notebook](market_monitoring.ipynb) replays historical [Olist orders and reviews](https://www.kaggle.com/olistbr/brazilian-ecommerce) for three sellers in São Paulo. The replay covers 2,698 sales line items, 2,411 single-seller delivery records, and 2,458 review ratings. The review index contains 144 Portuguese excerpts. Inventory counts, suspicious refunds, and after-hours access are simulated.
+
+### Run the notebook on CPU
 
 Use Windows x64 and Python 3.12. Run the blocks below in the same PowerShell window. The first run needs internet access for the free data, models, and Python packages. Inference runs locally with zero GPU layers and no API key.
 
-### 1. Clone the repository and install the notebook packages
+#### 1. Clone the repository and install the notebook packages
 
 ```powershell
 git clone https://github.com/syedukkashah/market-monitoring-system.git
@@ -35,7 +58,7 @@ $marketPython = Join-Path $marketVenv 'Scripts\python.exe'
 & $marketPython -m pip install jupyterlab==4.2.5 ipykernel==6.29.5 pandas==2.2.2 numpy==1.26.4 matplotlib==3.9.2 scikit-learn==1.5.0 langgraph==1.3.3 langchain-openai==1.8.9
 ```
 
-### 2. Download the data, models, and portable runtime
+#### 2. Download the data, models, and portable runtime
 
 The block below places the Olist ZIP, both Qwen GGUF models, and llama.cpp in the cache outside the checkout. If a download stops, rerun this block to resume it.
 
@@ -74,7 +97,7 @@ Expand-Archive -LiteralPath (Join-Path $env:MARKET_CACHE 'llama-b13171-bin-win-c
     -DestinationPath (Join-Path $env:MARKET_CACHE 'llama-cpu') -Force
 ```
 
-### 3. Open JupyterLab and run all cells
+#### 3. Open JupyterLab and run all cells
 
 ```powershell
 & $marketPython -m jupyterlab .\market_monitoring.ipynb --ServerApp.ip=127.0.0.1
@@ -82,7 +105,7 @@ Expand-Archive -LiteralPath (Join-Path $env:MARKET_CACHE 'llama-b13171-bin-win-c
 
 Select the Python 3 kernel and choose **Run → Run All Cells**. The notebook reads the Olist archive directly, starts the local CPU inference servers, and reuses review embeddings on subsequent runs. A successful run reaches **Compare outcomes** and shows the forecast chart and the CPU replay summary. Save the notebook to keep the new outputs.
 
-## CPU run results
+### CPU run results
 
 | Evaluation | Baseline | Notebook comparison | Sample |
 | --- | --- | --- | --- |
